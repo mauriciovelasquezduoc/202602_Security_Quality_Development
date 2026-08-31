@@ -1,0 +1,15 @@
+services:
+  ia-lab:
+    build: .
+    image: ia-lab:latest
+    container_name: ia-lab
+    command: ["node", "app.js"]
+    working_dir: /workspace
+    volumes:
+      - ./workspace:/workspace
+    ports:
+      - "3000:3000"
+    environment:
+      AGENT_SKILLS_DIR: /opt/agent-skills
+    stdin_open: true
+    tty: true
