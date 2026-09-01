@@ -98,3 +98,27 @@ Aquí están reemplazados por los reales:
 Además, el paso 6 (`source-driven-development` para "leer el CSV") se cambió por
 `incremental-implementation`, porque `source-driven-development` sirve para
 fundamentar decisiones en **documentación oficial**, no para leer un archivo de datos.
+
+---
+
+## 6. Matriz Seguridad × Calidad × Skills
+
+Además de las fases, a cada etapa del desarrollo le corresponde una **dimensión
+de seguridad** y una de **calidad**, con sus **entregables** y la **skill de
+`agent-skills`** que la sostiene. Es la visión DevSecOps: la calidad y la
+seguridad se definen y se verifican en cada etapa, no al final.
+
+| Etapa | Seguridad | Calidad | Entregable de seguridad | Entregable de calidad | Skill de Addy |
+|---|---|---|---|---|---|
+| 1. Requerimientos | Quién accede y manipula qué · threat modeling (STRIDE) · normativa (Ley 19.628 / RGPD) | Funcionalidad, alcance y criterios de aceptación | Modelo de amenazas · matriz de roles/permisos · requisitos de seguridad y cumplimiento | PRD/especificación · criterios de aceptación · Definition of Done | `spec-driven-development` (`/spec`) |
+| 2. Diseño | Autenticación, autorización (RBAC), protección de datos | Arquitectura, mantenibilidad, escalabilidad | Diagrama de arquitectura de seguridad · diseño de acceso (RBAC/ABAC) · plan de cifrado | Diagrama de componentes · contrato OpenAPI · ADRs | `api-and-interface-design` |
+| 3. Desarrollo | Validación de entradas · errores seguros · secretos (`.env`) · mínimo privilegio | Estándares de código, clean code, testabilidad | Código seguro · secretos gestionados · validación de inputs | `CONSTRAINTS.md` · commits atómicos · código conforme a estándares | `incremental-implementation` (`/build`) + `test-driven-development` |
+| 4. Testing | Pruebas de vulnerabilidades y permisos (authz, inyección, XSS, CSRF) | Unitarias, integración, funcionales | Casos de prueba de seguridad · pruebas de roles/permisos | Casos de prueba documentados · reporte · trazabilidad · cobertura | `browser-testing-with-devtools` + `debugging-and-error-recovery` |
+| 5. Build | SCA (dependencias vulnerables) · SBOM · secret scan | Compilación y análisis estático | Reporte SCA · SBOM · secret scan en pre-commit | Build en verde · reporte de lint · artefacto compilado | `test-driven-development` (`/test`) |
+| 6. CI/CD | SAST · SCA · secret scanning · DAST · bloqueo de merge | Tests automáticos, cobertura, quality gates | Pipeline con escaneos · políticas de bloqueo | Pipeline con tests · umbral de cobertura · quality gates | `ci-cd-and-automation` |
+| 7. Deploy | Configuración segura de infra (secretos, hardening, IAM) | Automatización y reproducibilidad | Configuración segura · hardening (TLS, headers, CORS) · IAM | IaC reproducible · release notes · plan de rollback | `shipping-and-launch` + `ci-cd-and-automation` |
+| 8. Operación | Logs, monitoreo, alertas, respuesta a incidentes | Performance, disponibilidad, observabilidad | Logs de auditoría · alertas de seguridad · plan de incidentes | Observabilidad (log/métrica/trace) · SLO · runbooks | `observability-and-instrumentation` |
+| 9. Mejora continua | Corregir vulnerabilidades, patch management | Corregir defectos y deuda técnica | Backlog de vulnerabilidades · plan de remediación · retesting | Backlog de deuda técnica · métricas de tendencia · retrospectiva | `code-review-and-quality` + `deprecation-and-migration` |
+
+> El detalle completo de entregables (con listados) está en
+> `entregables_seguridad_calidad.md`.
